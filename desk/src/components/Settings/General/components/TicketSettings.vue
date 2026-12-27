@@ -231,7 +231,7 @@
               )
             }}
             <a
-              href="https://docs.frappe.io/helpdesk/helpdesk/customization/outside-working-hours-banner"
+              :href="docsLink('https://docs.frappe.io/helpdesk/helpdesk/customization/outside-working-hours-banner')"
               target="_blank"
               class="underline font-semibold"
               >{{ __("here") }}</a
@@ -258,6 +258,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import SelectDropdown from "@/components/SelectDropdown.vue";
 import { useTicketStatusStore } from "@/stores/ticketStatus";
 import { HDSettingsSymbol } from "@/types";

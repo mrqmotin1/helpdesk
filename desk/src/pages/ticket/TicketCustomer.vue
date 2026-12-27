@@ -107,6 +107,7 @@
 </template>
 
 <script setup lang="ts">
+import { hostBrand } from "@/brand";
 import { LayoutHeader } from "@/components";
 import TicketCustomerSidebar from "@/components/ticket/TicketCustomerSidebar.vue";
 import {
@@ -413,7 +414,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   stopViewing(props.ticketId);
-  document.title = "Helpdesk";
+  document.title = hostBrand().title || "Helpdesk";
   $socket.off("helpdesk:ticket-update");
 });
 </script>

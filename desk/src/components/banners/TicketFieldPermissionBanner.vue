@@ -29,7 +29,7 @@
         )
       }}
       <a
-        href="https://docs.frappe.io/helpdesk/customization/perm-levels-in-helpdesk"
+        :href="docsLink('https://docs.frappe.io/helpdesk/customization/perm-levels-in-helpdesk')"
         target="_blank"
         class="underline"
         >{{ __("See how") }}</a
@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import { __ } from "@/translation";
 import SidebarBanner from "./SidebarBanner.vue";
 

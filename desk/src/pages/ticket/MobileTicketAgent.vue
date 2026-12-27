@@ -244,6 +244,7 @@
 </template>
 
 <script setup lang="ts">
+import { hostBrand } from "@/brand";
 import LucideChevronUp from "~icons/lucide/chevron-up";
 import LucideChevronDown from "~icons/lucide/chevron-down";
 import { __ } from "@/translation";
@@ -567,7 +568,7 @@ onMounted(() => {
 watch(ticket, (ticket) => ticket.markSeen.reload(), { immediate: true });
 
 onUnmounted(() => {
-  document.title = "Helpdesk";
+  document.title = hostBrand().title || "Helpdesk";
 });
 </script>
 <style scoped>

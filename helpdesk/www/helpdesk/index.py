@@ -51,8 +51,18 @@ def get_boot():
             "dir": "rtl" if is_rtl() else "ltr",
             "apps": frappe.get_installed_apps(),
             "cloud_settings": frappe_cloud.get_boot_context(),
+            "helpdesk_brand": get_brand(),
         }
     )
+
+
+def get_brand() -> dict[str, str]:
+    """Hook `helpdesk_brand`: a hosting app can put its own name on Helpdesk without patching it.
+
+    helpdesk_brand = {"title": "...", "logo": "/assets/...", "favicon": "/assets/...", "help_url": "https://...", "hide_docs": 1}.
+    All optional; the last installed app wins; HD Settings' own brand name, logo and icon come first; without the hook nothing changes.
+    """
+    return {key: values[-1] for key, values in (frappe.get_hooks("helpdesk_brand") or {}).items() if values}
 
 
 def get_default_route():

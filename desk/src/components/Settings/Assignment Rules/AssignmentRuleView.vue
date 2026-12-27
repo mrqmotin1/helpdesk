@@ -128,7 +128,7 @@
                 }}
                 <a
                   class="font-medium underline"
-                  href="https://docs.frappe.io/helpdesk/assignment-rule"
+                  :href="docsLink('https://docs.frappe.io/helpdesk/assignment-rule')"
                   target="_blank"
                   >{{ __("Learn about conditions") }}</a
                 >
@@ -205,7 +205,7 @@
                 }}
                 <a
                   class="font-medium underline"
-                  href="https://docs.frappe.io/helpdesk/assignment-rule"
+                  :href="docsLink('https://docs.frappe.io/helpdesk/assignment-rule')"
                   target="_blank"
                   >{{ __("Learn about conditions") }}</a
                 >
@@ -309,6 +309,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import LucideCheck from "~icons/lucide/check";
 import LucideChevronDown from "~icons/lucide/chevron-down";
 import LucideInfo from "~icons/lucide/info";

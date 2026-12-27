@@ -1,5 +1,7 @@
 import frappe
 
+from helpdesk.www.helpdesk.index import get_brand
+
 
 @frappe.whitelist(allow_guest=True)  # nosemgrep
 def get_config():
@@ -18,8 +20,12 @@ def get_config():
     ]
     res = frappe.get_value(doctype="HD Settings", fieldname=fields, as_dict=True)
 
+    brand = get_brand()
+    res.brand_name = res.brand_name or brand.get("title")
+    res.brand_logo = res.brand_logo or brand.get("logo")
     res.favicon = (
         res.favicon
+        or brand.get("favicon")
         or frappe.db.get_single_value("Website Settings", "favicon")
         or "/assets/helpdesk/desk/favicon.svg"
     )

@@ -24,7 +24,7 @@
       {{ __("can see every ticket of their company and manage its contacts.") }}
       {{ __("Learn more in the") }}
       <a
-        href="https://docs.frappe.io/helpdesk/customers-contacts#update-on-permissions"
+        :href="docsLink('https://docs.frappe.io/helpdesk/customers-contacts#update-on-permissions')"
         target="_blank"
         class="underline"
         >{{ __("documentation") }}</a
@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import { __ } from "@/translation";
 import { createResource, toast } from "frappe-ui";
 import { ref } from "vue";

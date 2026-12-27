@@ -88,7 +88,7 @@
           <div class="flex items-center justify-between">
             <FormLabel :label="__('Response')" required />
             <DocumentationButton
-              url="https://docs.frappe.io/helpdesk/saved-replies"
+              :url="docsLink('https://docs.frappe.io/helpdesk/saved-replies')"
             />
           </div>
           <PreviewDialog v-model="previewDialog" />
@@ -132,6 +132,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import CompactEditor from "@/components/CompactEditor.vue";
 import ConfirmDialog from "@/components/ConfirmDialog.vue";
 import DocumentationButton from "@/components/DocumentationButton.vue";

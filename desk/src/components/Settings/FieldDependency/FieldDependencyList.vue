@@ -15,7 +15,7 @@
           )
         }}
         <a
-          href="https://docs.frappe.io/helpdesk/field-dependency"
+          :href="docsLink('https://docs.frappe.io/helpdesk/field-dependency')"
           target="_blank"
           class="underline"
           >{{ __("here.") }}</a
@@ -136,6 +136,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import {
   Avatar,
   Button,

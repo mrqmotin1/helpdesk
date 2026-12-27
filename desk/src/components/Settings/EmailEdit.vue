@@ -163,6 +163,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import { EmailAccount, EmailStep } from "@/types";
 import { useStorage } from "@vueuse/core";
 import { call, toast } from "frappe-ui";
@@ -272,7 +273,7 @@ const customState = reactive<CustomEmailAccountState>(getInitialCustomState());
 
 const info = {
   description: __("To know more about setting up email accounts, click"),
-  link: "https://docs.frappe.io/erpnext/user/manual/en/email-domain",
+  link: docsLink("https://docs.frappe.io/erpnext/user/manual/en/email-domain"),
 };
 
 const deskEditUrl = computed(() => {

@@ -13,7 +13,7 @@
           )
         }}
         <a
-          href="https://docs.frappe.io/helpdesk/service-level-agreement"
+          :href="docsLink('https://docs.frappe.io/helpdesk/service-level-agreement')"
           target="_blank"
           class="underline"
           >{{ __("here.") }}
@@ -63,6 +63,7 @@
 </template>
 
 <script setup lang="ts">
+import { docsLink } from "@/brand";
 import { resetSlaData, slaActiveScreen } from "@/stores/sla";
 import { Button } from "frappe-ui";
 import SlaPolicyList from "./SlaPolicyList.vue";

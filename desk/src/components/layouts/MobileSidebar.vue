@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { hidesDocs, openHelp } from "@/brand";
 import {
   Dialog,
   DialogOverlay,
@@ -115,13 +116,17 @@ const agentPortalDropdown = computed(() => [
   {
     icon: "lucide-life-buoy",
     label: __("Support"),
-    onClick: () => window.open("https://t.me/frappedesk"),
+    onClick: () => openHelp("https://t.me/frappedesk"),
   },
-  {
-    icon: "lucide-book-open",
-    label: __("Docs"),
-    onClick: () => window.open("https://docs.frappe.io/helpdesk"),
-  },
+  ...(hidesDocs()
+    ? []
+    : [
+        {
+          icon: "lucide-book-open",
+          label: __("Docs"),
+          onClick: () => openHelp(),
+        },
+      ]),
   {
     label: __("Log out"),
     icon: "lucide-log-out",

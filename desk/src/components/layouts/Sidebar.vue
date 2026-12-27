@@ -29,11 +29,12 @@
         </template>
       </div>
       <SidebarItem
-        v-if="isOnboardingStepsCompleted && !isCustomerPortal"
+        v-if="(isOnboardingStepsCompleted || hidesDocs()) && !isCustomerPortal"
         :label="__('Help')"
         :icon="HelpIcon"
         :on-click="
           () => {
+            if (hidesDocs()) return openHelp();
             showHelpModal = minimize ? true : !showHelpModal;
             minimize = !showHelpModal;
           }
@@ -45,7 +46,7 @@
   <SettingsModal v-model="showSettingsModal" />
   <ShortcutsModal v-model="showShortcutsModal" />
   <HelpModal
-    v-if="showHelpModal"
+    v-if="showHelpModal && !hidesDocs()"
     v-model="showHelpModal"
     v-model:articles="articles"
     appName="helpdesk"
@@ -64,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+import { hidesDocs, openHelp } from "@/brand";
 import HDLogo from "@/assets/logos/HDLogo.vue";
 import { FrappeCloudIcon, InviteCustomer } from "@/components/icons";
 import CustomerPortalPermissionBanner from "@/components/banners/CustomerPortalPermissionBanner.vue";
@@ -167,13 +169,17 @@ const agentPortalDropdown = computed(() => [
   {
     icon: "lucide-life-buoy",
     label: __("Support"),
-    onClick: () => window.open("https://t.me/frappedesk"),
+    onClick: () => openHelp("https://t.me/frappedesk"),
   },
-  {
-    icon: "lucide-book-open",
-    label: __("Docs"),
-    onClick: () => window.open("https://docs.frappe.io/helpdesk"),
-  },
+  ...(hidesDocs()
+    ? []
+    : [
+        {
+          icon: "lucide-book-open",
+          label: __("Docs"),
+          onClick: () => openHelp(),
+        },
+      ]),
   isCloudSettingsAvailable()
     ? {
         label: __("Manage billing"),
@@ -225,6 +231,7 @@ const logo = h(
 
 const showOnboardingBanner = computed(() => {
   return (
+    !hidesDocs() &&
     !isCustomerPortal.value &&
     !isOnboardingStepsCompleted?.value &&
     authStore.isManager
@@ -490,7 +497,7 @@ async function getGeneralCategory() {
 }
 
 function setUpOnboarding() {
-  if (!authStore.isManager) return;
+  if (!authStore.isManager || hidesDocs()) return;
   setUp?.(steps);
   useShortcut({ key: "h", meta: true }, () => {
     showHelpModal.value = !showHelpModal.value;
