@@ -36,7 +36,8 @@ def get_boot():
             "read_only_mode": frappe.flags.read_only,
             "csrf_token": frappe.sessions.get_csrf_token(),
             "setup_complete": cint(frappe.get_system_settings("setup_complete")),
-            "is_fc_site": is_fc_site(),
+            # a hosting app's site has no Frappe Cloud plan or login
+            "is_fc_site": is_fc_site() and not get_brand().get("hide_docs"),
             "session_user": frappe.session.user,
             "agent": get_agent_name(),
             "date_format": frappe.get_system_settings("date_format"),
@@ -59,7 +60,7 @@ def get_boot():
 def get_brand() -> dict[str, str]:
     """Hook `helpdesk_brand`: a hosting app can put its own name on Helpdesk without patching it.
 
-    helpdesk_brand = {"title": "...", "logo": "/assets/...", "favicon": "/assets/...", "help_url": "https://...", "hide_docs": 1}.
+    helpdesk_brand = {"title": "...", "logo": "/assets/...", "favicon": "/assets/...", "desk_logo": "/assets/...", "help_url": "https://...", "hide_docs": 1}.
     All optional; the last installed app wins; HD Settings' own brand name, logo and icon come first; without the hook nothing changes.
     """
     return {key: values[-1] for key, values in (frappe.get_hooks("helpdesk_brand") or {}).items() if values}

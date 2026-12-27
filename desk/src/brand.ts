@@ -3,6 +3,7 @@ type Brand = {
   title?: string;
   logo?: string;
   favicon?: string;
+  desk_logo?: string;
   help_url?: string;
   hide_docs?: number;
 };

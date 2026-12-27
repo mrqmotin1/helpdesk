@@ -1,6 +1,7 @@
 import { createResource } from "frappe-ui";
 import { computed, h, markRaw, type Component, type ComputedRef } from "vue";
 import AppsIcon from "@/components/icons/AppsIcon.vue";
+import { hostBrand } from "@/brand";
 import { isCustomerPortal } from "@/utils";
 
 export interface App {
@@ -12,7 +13,7 @@ export interface App {
 
 const deskApp: App = {
   name: "frappe",
-  logo: "/assets/helpdesk/desk/desk.png",
+  logo: hostBrand().desk_logo || "/assets/helpdesk/desk/desk.png",
   title: "Desk",
   route: "/desk/helpdesk",
 };
